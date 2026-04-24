@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+</head>
+<body>
+    <h1>Register</h1>
+    <form action="/register" method="post">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required><br><br>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required><br><br>
+        <p>Register as:</p>
+        <input type="radio" id="student" name="role" value="student" required>
+        <label for="student">Student</label>
+        <input type="radio" id="teacher" name="role" value="teacher">
+        <label for="teacher">Teacher</label>
+        <br><br>
+        <input type="submit" value="Register">
+    </form>
+</body>
+</html>
