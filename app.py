@@ -3,10 +3,66 @@ import os
 import sqlite3
 import bcrypt
 import secrets
+import random
 
 
 app = Flask(__name__)
 app.secret_key = secrets.token_hex(16)
+
+emails = [
+    {
+        "id": 1,
+        "subject": "Payment overdue",
+        "sender": "cashiers@ualr.edu",
+        "body": "Dear student, you have an overdue payment for your housing plan. Please check your workday for additional information.",
+        "is_phishing": False,
+        "indicators": []
+    },
+        {
+        "id": 2,
+        "subject": "URGENT",
+        "sender": "support@payp@l.com",
+        "body": "Dear user, your account is at risk of being closed if you don't add funds to it in the next 24 hours. Please follow the link provided to log in and add the funds! ",
+        "is_phishing": True,
+        "indicators": [
+            "Mispelled domain (payp@l instead of paypal)",
+            "Urgent title"
+            "Suspicious link"
+        ]
+    },
+        {
+        "id": 3,
+        "subject": "",
+        "sender": "",
+        "body": "",
+        "is_phishing": False,
+        "indicators": []
+    },
+        {
+        "id": 4,
+        "subject": "",
+        "sender": "",
+        "body": "",
+        "is_phishing": True,
+        "indicators": []
+    },
+        {
+        "id": 5,
+        "subject": "",
+        "sender": "",
+        "body": "",
+        "is_phishing": False,
+        "indicators": []
+    },
+        {
+        "id": 6,
+        "subject": "",
+        "sender": "",
+        "body": "",
+        "is_phishing": True,
+        "indicators": []
+    }
+]
 
 @app.route('/')
 def home():
@@ -60,13 +116,18 @@ def login():
 
     return render_template('login.html')
 
+@app.route('/logout')
+def logout():
+    session.clear()
+    return redirect(url_for('home'))
+
+
 @app.route('/dashboard')
 def dashboard():
-    # Security check: if not logged in, send them back to login
     if 'username' not in session:
         return redirect(url_for('login'))
-    
-    return render_template('dashboard.html', username=session['username'], role=session['role'])
+    email = random.choice(emails)
+    return render_template('dashboard.html', username=session['username'], role=session['role'], email=email)
 
 if __name__ == '__main__':
     app.run(debug=True)
