@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Training</title>
+</head>
+
+<body>
+
+    <h2>Catch That Phish</h2>
+
+    <div id="email-container">
+        <p><strong>From:</strong> {{ email.sender }}</p>
+        <p><strong>Subject:</strong> {{ email.subject }}</p>
+        <hr>
+        <p>{{ email.body }}</p>
+    </div>
+
+    <div id="actions">
+        <button onclick="submitAnswer(true)">Phishing</button>
+        <button onclick="submitAnswer(false)">Legitimate</button>
+    </div>
+
+    <div id="feedback"></div>
+
+    <script>
+        function submitAnswer(isPhishing) {
+            fetch('/check_email', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    email_id: {{ email.id }},
+                user_choice: isPhishing ? 'phishing' : 'legitimate'
+        })
+    })
+    .then(response => response.json())
+            .then(data => {
+                let result = data.is_correct ? "Correct" : "Incorrect";
+
+                let indicators = data.indicators.length > 0
+                    ? "<ul>" + data.indicators.map(i => `<li>${i}</li>`).join("") + "</ul>"
+                    : "";
+
+                document.getElementById("actions").style.display = "none";
+
+                document.getElementById("feedback").innerHTML = `
+    <div>
+        <h3>${result}</h3>
+        <p>This email was <strong>${data.is_phishing ? "phishing" : "legitimate"}</strong>.</p>
+        ${indicators}
+        <br><br>
+        <button onclick="location.reload()">Next Email</button>
+    </div>
+`;
+            });
+}
+    </script>
+</body>
+
+</html>

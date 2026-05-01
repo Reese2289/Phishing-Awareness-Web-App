@@ -4,32 +4,30 @@
 <head>
     <title>Catch That Phish</title>
 </head>
+
 <body>
     <header id="banner">
         <div id="ribbon">
             <h1>Catch That Phish</h1>
-            <nav role="navigation">
+
+            <nav>
                 <ul>
                     {% if username %}
-                        <li><strong>{{ username }}</strong></li>
-                        <li><a href="/logout">Logout</a></li>
+                    <li><a href="/logout">Logout</a></li>
                     {% else %}
-                        <li><a href="/login">Login</a></li>
+                    <li><a href="/login">Login</a></li>
                     {% endif %}
                 </ul>
             </nav>
         </div>
     </header>
-    <div id="email-container">
-        <p><strong>From:</strong> {{ email.sender }}</p>
-        <p><strong>Subject:</strong> {{ email.subject }}</p>
-    <hr>
-        <p>{{ email.body }}</p>
-    </div>
-    <div id="actions">
-        <button onclick="submitAnswer(true, {{ email.id }})">Phishing</button>
-        <button onclick="submitAnswer(false, {{ email.id }})">Legitimate</button>
-    </div>
-<div id="feedback"></div>
+
+    <h2>Welcome, {{ username }}!</h2>
+
+    <a href="/game">
+        <button>Start Phishing Training</button>
+    </a>
+
 </body>
+
 </html>

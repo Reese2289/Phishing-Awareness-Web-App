@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, session, url_for
+from flask import Flask, render_template, request, redirect, session, url_for, jsonify
 import os
 import sqlite3
 import bcrypt
@@ -26,8 +26,8 @@ emails = [
         "is_phishing": True,
         "indicators": [
             "Mispelled domain (payp@l instead of paypal)",
-            "Urgent title"
-            "Suspicious link"
+            "Urgent title",
+            "Suspicious link",
         ]
     },
         {
@@ -126,8 +126,28 @@ def logout():
 def dashboard():
     if 'username' not in session:
         return redirect(url_for('login'))
+    return render_template('dashboard.html', username=session['username'], role=session['role'])
+
+@app.route('/game')
+def game():
+    if 'username' not in session:
+        return redirect(url_for('login'))
     email = random.choice(emails)
-    return render_template('dashboard.html', username=session['username'], role=session['role'], email=email)
+    return render_template('game.html', email=email)
+
+@app.route('/check_email', methods=['POST'])
+def check_email():  
+    email_id = request.json.get('email_id')
+    user_choice = request.json.get('user_choice')
+
+    email = next((email for email in emails if email['id'] == email_id), None)
+
+    if not email:
+        return jsonify({'error': 'Email not found'}), 404
+
+    is_correct = (user_choice == 'phishing' and email['is_phishing']) or (user_choice == 'legitimate' and not email['is_phishing'])
+    
+    return jsonify({'is_correct': is_correct, 'is_phishing': email['is_phishing'], 'indicators': email['indicators']})
 
 if __name__ == '__main__':
     app.run(debug=True)
