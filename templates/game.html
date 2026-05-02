@@ -3,6 +3,7 @@
 
 <head>
     <title>Training</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
@@ -13,7 +14,7 @@
         <p><strong>From:</strong> {{ email.sender }}</p>
         <p><strong>Subject:</strong> {{ email.subject }}</p>
         <hr>
-        <p>{{ email.body }}</p>
+        <div>{{ email.body | safe }}</div>
     </div>
 
     <div id="actions">

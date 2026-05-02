@@ -22,7 +22,7 @@ emails = [
         "id": 2,
         "subject": "URGENT",
         "sender": "support@payp@l.com",
-        "body": "Dear user, your account is at risk of being closed if you don't add funds to it in the next 24 hours. Please follow the link provided to log in and add the funds! ",
+        "body": "Dear user, your account is at risk of being closed if you don't add funds to it in the next 24 hours. Please follow the link provided to log in and add the funds!<br><br>Click here: <span class='flag'>http://fake-login.com</span>",
         "is_phishing": True,
         "indicators": [
             "Mispelled domain (payp@l instead of paypal)",
@@ -32,34 +32,41 @@ emails = [
     },
         {
         "id": 3,
-        "subject": "",
-        "sender": "",
-        "body": "",
+        "subject": "Product for you",
+        "sender": "sales@company.com",
+        "body": "Hi there! We have a special offer just for you.",
         "is_phishing": False,
-        "indicators": []
+        "indicators": [
+        ]
     },
         {
         "id": 4,
-        "subject": "",
-        "sender": "",
-        "body": "",
+        "subject": "URGENT: Action Required",
+        "sender": "support@company.com",
+        "body": "Your account requires immediate attention. Please click the link below to verify your information.<br><br>Click here: <span class='flag'>http://fake-verification.com</span>",
         "is_phishing": True,
-        "indicators": []
+        "indicators": [
+            "Urgent title",
+            "Suspicious link",
+        ]
     },
         {
         "id": 5,
-        "subject": "",
-        "sender": "",
-        "body": "",
-        "is_phishing": False,
-        "indicators": []
+        "subject": "Congratulations!",
+        "sender": "prizes@company.com",
+        "body": "You've won a prize! Click here to claim it: <span class='flag'>http://fake-prize.com</span>",
+        "is_phishing": True,
+        "indicators": [
+            "Urgent title",
+            "Suspicious link",
+        ]
     },
         {
         "id": 6,
-        "subject": "",
-        "sender": "",
-        "body": "",
-        "is_phishing": True,
+        "subject": "Weekly Newsletter",
+        "sender": "newsletter@company.com",
+        "body": "Here's what's new this week!",
+        "is_phishing": False,
         "indicators": []
     }
 ]
