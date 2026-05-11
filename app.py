@@ -34,7 +34,7 @@ emails = [
         "id": 3,
         "subject": "Product for you",
         "sender": "sales@company.com",
-        "body": "Hi there! We have a special offer just for you.",
+        "body": "Hi there! We have a special offer just for you. Please check out your account for more details.",
         "is_phishing": False,
         "indicators": [
         ]
@@ -73,7 +73,7 @@ emails = [
 
 @app.route('/')
 def home():
-    return render_template('index.html')
+    return render_template('login.html')
 
 @app.route('/register', methods=['GET', 'POST'])
 def register():
@@ -155,6 +155,12 @@ def check_email():
     is_correct = (user_choice == 'phishing' and email['is_phishing']) or (user_choice == 'legitimate' and not email['is_phishing'])
     
     return jsonify({'is_correct': is_correct, 'is_phishing': email['is_phishing'], 'indicators': email['indicators']})
+
+@app.route('/lesson')
+def lesson():
+    if 'username' not in session:
+        return redirect(url_for('login'))
+    return render_template('lesson.html')
 
 if __name__ == '__main__':
     app.run(debug=True)

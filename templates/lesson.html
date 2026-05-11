@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Catch That Phish</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header id="banner">
+        <div id="ribbon">
+            <h1>Catch That Phish</h1>
+            <nav>
+                <ul>
+                    {% if username %}
+                    <li><a href="/logout">Logout</a></li>
+                    {% else %}
+                    <li><a href="/login">Login</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="content-box lesson-box">
+
+        <h2>What is Phishing?</h2>
+
+        <p>
+            Phishing is a very common technique that cybercriminals use when starting an attack.
+        </p>
+
+        <p>
+            Being able to tell the difference between a legitimate email and a phishing email will help you stay safe.
+        </p>
+
+        <p>
+            A phishing email is designed to trick users into believing it is legitimate.
+        </p>
+
+        <p>
+            Phishing emails often contain urgent text, suspicious links, or requests to contact through a different
+            channel.
+        </p>
+
+        <p>
+            Often times, phishing emails will have spoofed sender emails such as
+            <span class="flag">goog1e@gmail.com</span>,
+            replacing an "l" with a "1".
+        </p>
+
+        <h3>Good Practices</h3>
+
+        <ul class="lesson-list">
+            <li>Do not click links or download attachments from suspicious emails.</li>
+
+            <li>Verify the sender's email address carefully.</li>
+
+            <li>Hover over links to preview where they lead before clicking.</li>
+
+            <li>If an email creates urgency or fear, slow down and verify it first.</li>
+        </ul>
+
+    </div>
+
+    <div class="lesson-footer">
+        <p>Click below to start training and test your skills.</p>
+
+        <a href="/game">
+            <button class="start-btn">Start Phishing Training</button>
+        </a>
+    </div>

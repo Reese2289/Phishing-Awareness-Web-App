@@ -3,13 +3,13 @@
 
 <head>
     <title>Catch That Phish</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
     <header id="banner">
         <div id="ribbon">
             <h1>Catch That Phish</h1>
-
             <nav>
                 <ul>
                     {% if username %}
@@ -22,11 +22,17 @@
         </div>
     </header>
 
-    <h2>Welcome, {{ username }}!</h2>
+    <div class="content-box">
+        <h2>Welcome, {{ username }}!</h2>
 
-    <a href="/game">
-        <button>Start Phishing Training</button>
-    </a>
+        <p>I hope you enjoy this phishing training web application I made!</p>
+
+        <p>A lot of the styling and python backend was made using artificial intelligence.</p>
+
+        <a href="/lesson">
+            <button>Start Phishing Training</button>
+        </a>
+    </div>
 
 </body>
 

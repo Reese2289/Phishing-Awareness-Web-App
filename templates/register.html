@@ -5,23 +5,44 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
-    <h1>Register</h1>
-    <form action="/register" method="post">
-        <label for="username">Username:</label>
-        <input type="text" id="username" name="username" required><br><br>
-        <label for="password">Password:</label>
-        <input type="password" id="password" name="password" required><br><br>
-        <p>Register as:</p>
-        <input type="radio" id="student" name="role" value="student" required>
-        <label for="student">Student</label>
-        <input type="radio" id="teacher" name="role" value="teacher">
-        <label for="teacher">Teacher</label>
-        <br><br>
-        <input type="submit" value="Register">
-    </form>
+
+    <div class="auth-box">
+
+        <h1>Register</h1>
+
+        <form action="/register" method="post">
+
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+
+            <p class="role-title">Register as:</p>
+
+            <div class="radio-group">
+                <input type="radio" id="student" name="role" value="student" required>
+                <label for="student">Student</label>
+
+                <input type="radio" id="teacher" name="role" value="teacher">
+                <label for="teacher">Teacher</label>
+            </div>
+
+            <input type="submit" value="Register">
+
+        </form>
+
+        <p>
+            Already have an account?
+            <a href="/login">Login here</a>.
+        </p>
+
+    </div>
+
 </body>
 
 </html>
